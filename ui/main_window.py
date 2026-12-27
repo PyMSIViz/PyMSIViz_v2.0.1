@@ -62,6 +62,8 @@ from ui.online_dialog import OnlineIdentificationDialog
 from ui.builders import ( build_group_datafile, build_group_mz, build_group_actions,
                            build_group_roi, build_menu)
 
+_trapz = getattr(np, "trapezoid", None) or np.trapz
+
 class FixedHeightDelegate(QStyledItemDelegate):
     def __init__(self, h=28, parent=None):
         super().__init__(parent)
@@ -2915,7 +2917,7 @@ class MainWindow(QMainWindow):
             y_kde = kde(x)
     
             # normalize (area = 1)
-            area = np.trapz(y_kde, x)
+            area = _trapz(y_kde, x)
             if area > 0:
                 y_kde /= area
     
@@ -2931,7 +2933,7 @@ class MainWindow(QMainWindow):
             sigma = np.std(vals, ddof=1)
             if sigma > 0:
                 y_gauss = norm.pdf(x, mu, sigma)
-                area_g = np.trapz(y_gauss, x)
+                area_g = _trapz(y_gauss, x)
                 if area_g > 0:
                     y_gauss /= area_g
     
@@ -3720,7 +3722,8 @@ class MainWindow(QMainWindow):
                 # ---------- METADATA HEADER ----------
                 f.write("# Software: PyMSIViz v2.x\n")
                 f.write(f"# Date: {datetime.now().strftime('%Y-%m-%d %H:%M')}\n")
-                f.write("# Intensity: raw (not log-transformed)\n")
+                tic_on = "TIC" in self.comboNorm.currentText()
+                f.write("# Intensity: " + ("TIC-normalized" if tic_on else "raw") + " (not log-transformed)\n")
                 f.write("# ROI-based pixel statistics\n")
                 f.write("# Outliers: not removed (reported only)\n")
                 f.write("# ------------------------------------\n")
@@ -3852,6 +3855,8 @@ class MainWindow(QMainWindow):
             QMessageBox.critical(self, "❌ Error", str(e))
    
     def _reset_for_new_file(self):
+        self._ion_image_cache = {}
+        self._tic_cache = {}
         # 1) ROI ve ROI UI
         try:
             self.clear_roi()

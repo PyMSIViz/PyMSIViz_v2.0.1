@@ -294,7 +294,6 @@ def build_group_roi(self):
         self.btnROIcsv = QPushButton("Export ROI CSV")
         self.btnROIcsv.setObjectName("grayButton")
         self.btnROIcsv.setMinimumHeight(42)
-        self.btnROIcsv.setEnabled(False)        
         lay.addWidget(self.btnROIcsv)  
         
         lay.addWidget(self.panelROIAnalizler)

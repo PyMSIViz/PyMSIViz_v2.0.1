@@ -17,7 +17,7 @@
 
 ## Overview
 
-<p align="justify"><strong>PyMSIViz</strong> is an open-source, Python-based graphical user interface for interactive visualization, online chemical annotation, and region-of-interest (ROI)-based statistical exploration of mass spectrometry imaging (MSI) data stored in the imzML format. It utilizes the community-standard <strong>pyimzml</strong> parser (Alexandrov et al.) for robust, validated reading of imzML datasets, and introduces <strong>online chemical & lipid identification</strong> via PubChem and LIPID MAPS REST APIs, <em>m/z</em> selection, rectangular and freehand ROIs, non-parametric statistical tests (including Mann–Whitney U and Kruskal–Wallis), ANOVA, Benjamini–Hochberg multiple-testing correction, Cliff's delta effect sizes, and volcano plots in a workflow that does not require programming.</p>
+<p align="justify"><strong>PyMSIViz</strong> is an open-source, Python-based graphical user interface for interactive visualization, online chemical annotation, and region-of-interest (ROI)-based statistical exploration of mass spectrometry imaging (MSI) data stored in the imzML format. It utilizes the community-standard <strong>pyimzml</strong> parser (Alexandrov et al.) to read imzML datasets, and provides <strong>online candidate lookup</strong> by mass via the PubChem REST API (ions up to <em>m/z</em> 1100) with links to LIPID MAPS and METASPACE, <em>m/z</em> selection, rectangular and freehand ROIs, non-parametric statistical tests (including Mann–Whitney U and Kruskal–Wallis), ANOVA, Benjamini–Hochberg multiple-testing correction, Cliff's delta effect sizes, and volcano plots in a workflow that does not require programming.</p>
 
 ## Version 2.0.1
 
@@ -41,7 +41,7 @@ python main.py
 3. **Ion images:** Enter the target *m/z*, absolute tolerance (**±Da**), and z-plane. Display up to three ion images side by side. Colormap and interpolation settings affect visualization only.
 4. **ROI:** Draw rectangular or freehand (lasso) ROIs, save or overlay regions, and export ROI pixel intensities to CSV.
 5. **Statistics:** Compare two ROIs using intensity distributions, Mann–Whitney U tests and Cliff's delta; compare three or more ROIs using Kruskal–Wallis or ANOVA with pairwise comparisons; or generate an ROI-based volcano plot from selected high-intensity peaks. Multiple pairwise tests use Benjamini–Hochberg correction where applicable.
-6. **Online Identification:** Click **🌐 Online Search (m/z)** to query PubChem and LIPID MAPS REST APIs with automatic adduct calculations ($[M+H]^+$, $[M+Na]^+$, $[M-H]^-$, etc.), explore matching candidate metabolites, and open chemical records directly in your browser.
+6. **Online Identification:** Click **🌐 Online Search (m/z)** to query the PubChem REST API by mass for ions up to *m/z* 1100 ($[M+H]^+$ and $[M+Na]^+$ in positive mode, $[M-H]^-$ and $[M+HCOO]^-$ in negative mode), open LIPID MAPS or METASPACE in your browser, explore matching candidate metabolites, and open chemical records directly in your browser.
 
 <p align="center"><img src="docs/pymsiviz_01.png" width="1000" alt="Global MSI spectrum"></p>
 
@@ -89,7 +89,7 @@ python -m unittest discover -s tests -v
 - **pyimzml:** imzML parsing is powered by the open-source `pyimzml` parser developed by the Alexandrov Team:
   - Alexandrov, T. et al. *pyimzml: A Python module to read and write imzML files*. [GitHub](https://github.com/alexandrovteam/pyimzml).
   - Schramm, T. et al. (2012). *imzML — a common data format for the flexible exchange and processing of mass spectrometry imaging data*. Journal of Proteomics, 75(16), 5106–5110.
-- **REST APIs:** Online metabolite and lipid candidate annotation queries the PubChem and LIPID MAPS RESTful web services.
+- **REST APIs:** Online metabolite and lipid candidate annotation queries the PubChem RESTful web service; LIPID MAPS and METASPACE are opened as external links.
 
 ## License
 

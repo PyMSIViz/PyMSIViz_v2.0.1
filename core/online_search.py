@@ -134,7 +134,7 @@ def parse_marker_entry(marker_mz: float, marker_data: Any) -> Dict[str, Any]:
             "formula": "Sample Marker",
             "adduct": adduct,
             "theor_mz": float(marker_mz),
-            "class": "Validated Sample Marker",
+            "class": "Reference Marker",
         }
 
 
@@ -161,15 +161,15 @@ def identify_mz_online(
                 ppm_err = ((mz - marker_mz) / marker_mz * 1e6) if marker_mz > 0 else 0.0
                 m_info = parse_marker_entry(marker_mz, raw_data)
                 all_hits.append({
-                    "database": "imzML Context",
-                    "id": "EXP-MATCH",
-                    "name": f"🎯 {m_info['name']}",
+                    "database": "Built-in reference list",
+                    "id": "REF-LIST",
+                    "name": m_info["name"],
                     "formula": m_info["formula"] or sample_context.get("expected_classes", "Sample Marker"),
                     "adduct": m_info["adduct"],
                     "exact_mass": round(m_info["theor_mz"], 4),
                     "theor_mz": round(m_info["theor_mz"], 4),
                     "ppm_error": round(ppm_err, 1),
-                    "category": f"🎯 {m_info['class']} ({sample_name})",
+                    "category": f"{m_info['class']} (reference m/z, not confirmed in this dataset)",
                     "url": ""
                 })
                 has_sample_match = True
@@ -233,5 +233,5 @@ def identify_mz_online(
                 break
 
     # Sort results: Direct sample matches first (score -1000), then absolute ppm error
-    all_hits.sort(key=lambda x: -1000.0 if str(x.get("id")) == "EXP-MATCH" else abs(x.get("ppm_error", 999.0)))
+    all_hits.sort(key=lambda x: -1000.0 if str(x.get("id")) == "REF-LIST" else abs(x.get("ppm_error", 999.0)))
     return all_hits

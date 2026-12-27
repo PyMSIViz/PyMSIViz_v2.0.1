@@ -221,10 +221,10 @@ class OnlineIdentificationDialog(QDialog):
             if markers:
                 marker_row = QHBoxLayout()
                 marker_row.setSpacing(6)
-                lbl_mk = QLabel("🎯 <b>Known Sample Markers:</b>")
+                lbl_mk = QLabel("<b>Reference markers:</b>")
                 self.combo_markers = QComboBox()
                 fix_combo_popup(self.combo_markers)
-                self.combo_markers.addItem("-- Show All Validated Markers in Table --", None)
+                self.combo_markers.addItem("-- Show all reference markers in table --", None)
                 for mk_mz, mk_raw in markers.items():
                     m_info = parse_marker_entry(mk_mz, mk_raw)
                     self.combo_markers.addItem(f"m/z {mk_mz:.2f} — {m_info['name']} {m_info['adduct']}", mk_mz)
@@ -472,7 +472,7 @@ class OnlineIdentificationDialog(QDialog):
         from PyQt5.QtGui import QColor, QFont
 
         for r, hit in enumerate(results):
-            is_target = hit.get("id") == "EXP-MATCH"
+            is_target = hit.get("id") == "REF-LIST"
 
             item_db = QTableWidgetItem(str(hit.get("database", "")))
             item_name = QTableWidgetItem(str(hit.get("name", "")))
@@ -503,7 +503,7 @@ class OnlineIdentificationDialog(QDialog):
         self.btn_export.setEnabled(True)
 
     def _show_dataset_markers(self, filter_mz: Optional[float] = None):
-        """Populate database table with validated sample markers from dataset metadata."""
+        """Populate database table with built-in reference markers (not confirmed in the dataset)."""
         if not self.sample_context or not self.sample_context.get("markers"):
             return
 
@@ -515,22 +515,22 @@ class OnlineIdentificationDialog(QDialog):
                 continue
             m_info = parse_marker_entry(mk_mz, mk_raw)
             results.append({
-                "database": "imzML Context",
-                "id": "EXP-MATCH",
-                "name": f"🎯 {m_info['name']}",
+                "database": "Built-in reference list",
+                "id": "REF-LIST",
+                "name": m_info["name"],
                 "formula": m_info["formula"] or self.sample_context.get("expected_classes", "Sample Marker"),
                 "adduct": m_info["adduct"],
                 "exact_mass": round(m_info["theor_mz"], 4),
                 "theor_mz": round(m_info["theor_mz"], 4),
                 "ppm_error": 0.0,
-                "category": f"🎯 {m_info['class']} ({sample_name})",
+                "category": f"{m_info['class']} (reference m/z, not confirmed in this dataset)",
                 "url": ""
             })
         self._display_results(results)
         if filter_mz is None:
-            self.lbl_status.setText(f"📋 Displaying {len(results)} known marker(s) from dataset context in database table.")
+            self.lbl_status.setText(f"📋 Displaying {len(results)} built-in reference marker(s); not confirmed in this dataset.")
         else:
-            self.lbl_status.setText(f"🎯 Selected known marker m/z {filter_mz:.4f} displayed in database table.")
+            self.lbl_status.setText(f"Selected reference marker m/z {filter_mz:.4f} displayed in database table.")
 
     def _on_marker_selected(self, index: int):
         if not hasattr(self, "combo_markers"):
@@ -585,9 +585,9 @@ class OnlineIdentificationDialog(QDialog):
             self._display_results([])
             return
 
-        has_target_match = any(hit.get("id") == "EXP-MATCH" for hit in results)
+        has_target_match = any(hit.get("id") == "REF-LIST" for hit in results)
         if has_target_match:
-            status_msg = f"🎯 Found direct sample match from imzML context + {len(results)-1} candidate(s)."
+            status_msg = f"Reference-list match (not confirmed) + {len(results)-1} candidate(s)."
         else:
             status_msg = f"✅ Found {len(results)} candidate compound(s)."
         self.lbl_status.setText(status_msg)

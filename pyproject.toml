@@ -34,3 +34,7 @@ classifiers = [
 
 [project.scripts]
 pymsiviz = "main:main"
+
+[tool.setuptools]
+packages = ["core", "ui", "workers"]
+py-modules = ["main"]
