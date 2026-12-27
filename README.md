@@ -91,6 +91,10 @@ python -m unittest discover -s tests -v
   - Schramm, T. et al. (2012). *imzML — a common data format for the flexible exchange and processing of mass spectrometry imaging data*. Journal of Proteomics, 75(16), 5106–5110.
 - **REST APIs:** Candidate compound lookup queries the PubChem RESTful web service; LIPID MAPS and METASPACE are opened as external links.
 
+## Authors
+
+Betül Karabudak, Serhat Öztürk, Bekir Salih, Hakan Yılmaz, H. Mehmet Kayılı
+
 ## License
 
 <p align="justify">Released under the <strong>MIT License</strong>. See <a href="LICENSE"><code>LICENSE</code></a>.</p>

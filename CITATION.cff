@@ -4,6 +4,14 @@ title: "PyMSIViz"
 authors:
   - family-names: Karabudak
     given-names: Betül
+  - family-names: Öztürk
+    given-names: Serhat
+  - family-names: Salih
+    given-names: Bekir
+  - family-names: Yılmaz
+    given-names: Hakan
+  - family-names: Kayılı
+    given-names: H. Mehmet
 version: "2.0.1"
 date-released: "2026-10-18"
 license: MIT
